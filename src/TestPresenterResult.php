@@ -214,7 +214,7 @@ class TestPresenterResult
 		Assert::type(Form::class, $form);
 		assert($form instanceof Form);
 		if ($form->hasErrors()) {
-			$controls = $form->getComponents(true, Control::class);
+			$controls = $form->getComponentTree();
 			$errorsStr = [];
 			foreach ($form->getOwnErrors() as $error) {
 				$errorsStr[] = "\town error: " . $error;
