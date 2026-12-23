@@ -11,7 +11,6 @@ use Nette\Application\Responses\RedirectResponse;
 use Nette\Application\Responses\TextResponse;
 use Nette\Application\UI\Presenter;
 use Nette\ComponentModel\Component;
-use Nette\Forms\Control;
 use Nette\Forms\Form;
 use Nette\Forms\IControl;
 use Nette\Http\Request as HttpRequest;
