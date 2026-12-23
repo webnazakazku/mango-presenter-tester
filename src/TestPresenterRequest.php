@@ -2,7 +2,6 @@
 
 namespace Webnazakazku\MangoTester\PresenterTester;
 
-use Nette\Forms\Controls\CsrfProtection;
 use Nette\Http\Session;
 use Nette\Security\IIdentity;
 use Nette\SmartObject;
@@ -53,7 +52,10 @@ class TestPresenterRequest
 			$session->setFakeId('mango.id');
 		}
 
-		$session->getSection(CsrfProtection::class)->token = 'mango.token';
+		if (class_exists('Nette\Forms\Controls\CsrfProtection')) {
+			$session->getSection('Nette\Forms\Controls\CsrfProtection')->set('token', 'mango.token');
+		}
+
 		$this->presenterName = $presenterName;
 		$this->session = $session;
 	}
